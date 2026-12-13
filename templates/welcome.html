@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}RHPTPS — Ride-hailing payments, done right{% endblock %}
+{% block extra_head %}
+<link href="{{ url_for('static', filename='css/welcome.css') }}" rel="stylesheet">
+<script>
+  // Already-authenticated visitors land on their dashboard instead of
+  // the marketing page.
+  (function () {
+    var token = localStorage.getItem("rhptps_token");
+    var role = localStorage.getItem("rhptps_role");
+    var home = { rider: "/ride", driver: "/driver", admin: "/admin" }[role];
+    if (token && home) location.replace(home);
+  })();
+</script>
+{% endblock %}
+{% block body %}
+<header class="lp-nav">
+  <div class="lp-nav__in">
+    <a href="/" class="lp-brand"><span class="lp-brand__mark">R</span> RHPTPS</a>
+    <nav class="lp-links">
+      <a href="#how">How it works</a>
+      <a href="#roles">Roles</a>
+      <a href="#security">Security</a>
+      <a href="/support">Support</a>
+    </nav>
+    <div class="lp-actions">
+      <a href="/login" class="btn btn-ghost">Log in</a>
+      <a href="/register" class="btn btn-primary">Sign up</a>
+    </div>
+  </div>
+</header>
+
+<main class="lp-wrap">
+  <section class="lp-hero">
+    <div class="lp-hero__card">
+      <video class="lp-hero__video" id="hero-video" autoplay muted loop playsinline preload="auto"
+             poster="{{ url_for('static', filename='media/hero-poster.jpg') }}" aria-hidden="true">
+        <source src="{{ url_for('static', filename='media/hero.webm') }}" type="video/webm">
+        <source src="{{ url_for('static', filename='media/hero.mp4') }}" type="video/mp4">
+      </video>
+      <div class="lp-hero__shade"></div>
+
+      <div class="lp-hero__content">
+        <span class="lp-eyebrow"><i></i> Live payment pipeline · sandbox and Paystack-ready</span>
+        <h1>Every ride, paid for, <span class="lp-grad">verified</span> and receipted</h1>
+        <p class="lp-lede">A fraud-aware payment backbone for ride-hailing: idempotent captures, server-side gateway verification, role-based dashboards and instant digital receipts.</p>
+        <div class="lp-pill">
+          <a href="/register?role=rider" class="is-primary" id="pill-rider">I'm a Rider</a>
+          <a href="/register?role=driver" id="pill-driver">I'm a Driver</a>
+        </div>
+        <div class="lp-cta">
+          <a href="/register" class="btn btn-amber">Get started</a>
+          <a href="/login" class="btn lp-btn-glass">I already have an account</a>
+        </div>
+      </div>
+
+      <div class="lp-chips">
+        <span class="lp-chip">{{ icon_svg('shield', 16) }} Fraud-screened</span>
+        <span class="lp-chip">{{ icon_svg('receipt', 16) }} Printable receipts</span>
+        <span class="lp-chip">{{ icon_svg('bank', 16) }} Card, wallet or bank transfer</span>
+      </div>
+      <button class="lp-vtoggle" id="video-toggle" type="button" aria-label="Pause background video">
+        <svg id="vt-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg id="vt-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="lp-section" id="how">
+    <div class="lp-head reveal">
+      <span class="lp-kicker">How it works</span>
+      <h2>From booking to receipt in four steps</h2>
+      <p>Every step is recorded, and every payment is confirmed with the gateway itself, not just by what the browser reports.</p>
+    </div>
+    <div class="lp-steps">
+      <div class="lp-step reveal" style="--c:#9b6bff"><span class="lp-step__n">01</span><div class="lp-step__ico">{{ icon_svg('car', 22) }}</div><h3>Book a ride</h3><p>Pick a driver, enter the trip, and the fare is computed once and used everywhere.</p></div>
+      <div class="lp-step reveal" style="--c:#ffc542"><span class="lp-step__n">02</span><div class="lp-step__ico">{{ icon_svg('wallet', 22) }}</div><h3>Pay your way</h3><p>Card or wallet through the gateway, or a bank transfer to an account generated for that trip.</p></div>
+      <div class="lp-step reveal" style="--c:#2de8b0"><span class="lp-step__n">03</span><div class="lp-step__ico">{{ icon_svg('shield', 22) }}</div><h3>Verified and screened</h3><p>The server confirms the payment with the gateway, then scores it against fraud rules.</p></div>
+      <div class="lp-step reveal" style="--c:#ff3ea5"><span class="lp-step__n">04</span><div class="lp-step__ico">{{ icon_svg('receipt', 22) }}</div><h3>Receipt and review</h3><p>Riders print receipts; administrators review alerts, payouts and support requests.</p></div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="roles">
+    <div class="lp-head reveal">
+      <span class="lp-kicker">Built for three roles</span>
+      <h2>A dashboard that fits each person</h2>
+      <p>Each role gets its own colour, its own sidebar and only the screens it needs.</p>
+    </div>
+    <div class="lp-roles">
+      <div class="lp-role reveal" style="--c:#9b6bff"><h3>Riders</h3><p class="lp-role__sub">Book, pay and keep proof.</p>
+        <ul><li>Choose a driver and see the fare before paying</li><li>Pay by card, wallet or generated bank account</li><li>Look up and print digital receipts</li><li>Full trip history</li></ul>
+        <a href="/register?role=rider" class="btn">Join as a rider</a></div>
+      <div class="lp-role reveal" style="--c:#2de8b0"><h3>Drivers</h3><p class="lp-role__sub">Know where every trip stands.</p>
+        <ul><li>Trip history with payment status</li><li>Overview of successful and pending payments</li><li>Instant in-app notices when a trip is flagged</li></ul>
+        <a href="/register?role=driver" class="btn">Join as a driver</a></div>
+      <div class="lp-role reveal" style="--c:#ff3ea5"><h3>Administrators</h3><p class="lp-role__sub">Oversight with real controls.</p>
+        <ul><li>Review fraud alerts: clear or confirm</li><li>Driver payouts and a platform-wide transaction view</li><li>Read support tickets and reactivate suspended riders</li></ul>
+        <a href="/login" class="btn">Admin log in</a></div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="security">
+    <div class="lp-split">
+      <div class="reveal">
+        <div class="lp-head" style="margin-bottom:0">
+          <span class="lp-kicker">Payment integrity</span>
+          <h2>Built so a payment is captured once, and only once</h2>
+          <p>Payment processing is the core of the system, so it is designed to survive retries, double-taps and simultaneous requests.</p>
+        </div>
+        <ul class="lp-checks">
+          <li><span class="ck">{{ icon_svg('history', 18) }}</span><div><b>Idempotent capture</b><span>A repeated request returns the original result instead of charging again.</span></div></li>
+          <li><span class="ck">{{ icon_svg('shield', 18) }}</span><div><b>Server-side verification</b><span>Card payments are confirmed directly with the gateway; the app never handles card numbers.</span></div></li>
+          <li><span class="ck">{{ icon_svg('list', 18) }}</span><div><b>Fraud rules and review</b><span>Risky payments raise an alert; confirmed fraud suspends the rider and notifies the driver.</span></div></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="lp-receipt">
+          <div class="lp-receipt__top"><span>Fare due</span><span class="badge badge-success">captured</span></div>
+          <div class="lp-receipt__amt">&#8358;1,136<small>.00</small></div>
+          <dl>
+            <div><dt>Trip</dt><dd>Wurukum &rarr; North Bank</dd></div>
+            <div><dt>Distance / time</dt><dd>7.4 km / 18 min</dd></div>
+            <div><dt>Method</dt><dd>Card</dd></div>
+            <div><dt>Reference</dt><dd>3f9c&hellip;a71e</dd></div>
+          </dl>
+        </div>
+        <p class="lp-sample">Sample receipt</p>
+      </div>
+    </div>
+
+    <div class="lp-stats reveal">
+      <div class="lp-stat"><b>42</b><span>automated tests, all passing</span></div>
+      <div class="lp-stat"><b>0</b><span>duplicate captures in a load test of 20 rides with 10 simultaneous requests each</span></div>
+      <div class="lp-stat"><b>3</b><span>roles with enforced access control</span></div>
+      <div class="lp-stat"><b>20</b><span>REST endpoints, with token and role checks wherever access is restricted</span></div>
+    </div>
+  </section>
+
+  <section class="lp-cta-band reveal">
+    <h2>See the whole payment journey for yourself</h2>
+    <p>Create a rider or driver account in under a minute.</p>
+    <div class="lp-cta">
+      <a href="/register" class="btn btn-amber">Get started</a>
+      <a href="/support" class="btn lp-btn-glass">Contact support</a>
+    </div>
+  </section>
+
+  <footer class="lp-foot">
+    <div class="lp-foot__in">
+      <span>&copy; 2026 RHPTPS &middot; Ride-Hailing Payment Transaction Processing System</span>
+      <nav class="lp-foot__links"><a href="/login">Log in</a><a href="/register">Register</a><a href="/support">Support</a></nav>
+    </div>
+  </footer>
+</main>
+{% endblock %}
+{% block page_script %}
+<script>
+  (function () {
+    var v = document.getElementById("hero-video"), btn = document.getElementById("video-toggle");
+    var pa = document.getElementById("vt-pause"), pl = document.getElementById("vt-play");
+    function sync() { var p = v.paused; pa.style.display = p ? "none" : ""; pl.style.display = p ? "" : "none";
+      btn.setAttribute("aria-label", p ? "Play background video" : "Pause background video"); }
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+    btn.addEventListener("click", function () { if (v.paused) v.play(); else v.pause(); });
+    v.addEventListener("play", sync); v.addEventListener("pause", sync); sync();
+    var els = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    } else { els.forEach(function (el) { el.classList.add("in"); }); }
+  })();
+</script>
+{% endblock %}

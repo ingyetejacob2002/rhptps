@@ -1,0 +1,114 @@
+/* ==========================================================================
+   RHPTPS design system — tokens (v3, dark / neon)
+   Same token names as before (so components.css mostly works unchanged) —
+   the values are flipped to a dark canvas with saturated neon role
+   accents: violet for rider, mint for driver, magenta for admin, gold
+   for money everywhere. Glow (not drop-shadow) is the primary way
+   depth and focus read on a dark surface.
+   ========================================================================== */
+
+:root {
+  /* Neutrals — flipped for dark mode. Names kept for compatibility:
+     slate-50 is still "page background", slate-900 still "primary text",
+     white is still "surface panel" — just re-pointed to dark values. */
+  --slate-900: #eef1fb;   /* primary text (bright) */
+  --slate-700: #c7cee0;
+  --slate-600: #99a2bd;   /* secondary text */
+  --slate-400: #626c88;   /* faint text / placeholders */
+  --slate-200: #262c40;   /* borders */
+  --slate-100: #171c2c;   /* subtle hover / skeleton base */
+  --slate-50:  #0a0e18;   /* page background */
+  --white:     #121729;   /* surface / card panel */
+
+  /* Neon brand accents (role-scoped) */
+  --indigo-600: #9b6bff;
+  --indigo-500: #b48cff;
+  --indigo-100: rgba(155, 107, 255, 0.16);
+  --indigo-50:  rgba(155, 107, 255, 0.08);
+
+  --teal-600: #2de8b0;
+  --teal-500: #5cf0c4;
+  --teal-100: rgba(45, 232, 176, 0.16);
+  --teal-50:  rgba(45, 232, 176, 0.08);
+
+  --violet-600: #ff3ea5;
+  --violet-500: #ff6bbd;
+  --violet-100: rgba(255, 62, 165, 0.16);
+  --violet-50:  rgba(255, 62, 165, 0.08);
+
+  /* Money — constant across every role */
+  --amber-600: #ffc542;
+  --amber-500: #ffd873;
+  --amber-100: rgba(255, 197, 66, 0.16);
+  --amber-50:  rgba(255, 197, 66, 0.08);
+
+  /* Status */
+  --green-600: #34f5a0;
+  --green-100: rgba(52, 245, 160, 0.16);
+  --green-50:  rgba(52, 245, 160, 0.08);
+  --rose-600: #ff3b69;
+  --rose-100: rgba(255, 59, 105, 0.16);
+  --rose-50:  rgba(255, 59, 105, 0.08);
+
+  /* Default accent (overridden per role below) */
+  --accent: var(--indigo-600);
+  --accent-soft: var(--indigo-100);
+  --accent-tint: var(--indigo-50);
+  --sidebar-from: #241a4d;
+  --sidebar-to: #0d0920;
+
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+
+  --radius-s: 8px; --radius-m: 12px; --radius-l: 20px;
+  --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.35);
+  --shadow-pop: 0 0 0 1px rgba(255,255,255,0.06) inset, 0 16px 40px rgba(0,0,0,0.5);
+
+  --sidebar-w: 240px;
+  --topbar-h: 64px;
+}
+
+body.role-rider  { --accent: var(--indigo-600); --accent-soft: var(--indigo-100); --accent-tint: var(--indigo-50); --sidebar-from: #241a4d; --sidebar-to: #0d0920; }
+body.role-driver { --accent: var(--teal-600);   --accent-soft: var(--teal-100);   --accent-tint: var(--teal-50);   --sidebar-from: #0b3b33; --sidebar-to: #061a17; }
+body.role-admin  { --accent: var(--violet-600); --accent-soft: var(--violet-100); --accent-tint: var(--violet-50); --sidebar-from: #3b0c2e; --sidebar-to: #190513; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--slate-50);
+  color: var(--slate-900);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient glow behind everything — the signature "dark neon dashboard"
+   atmosphere. Fixed + behind content, doesn't affect layout or scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(600px 400px at 90% -10%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
+    radial-gradient(500px 400px at -10% 110%, color-mix(in srgb, var(--amber-600) 12%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; font-size: inherit; cursor: pointer; }
+input, select { font-family: inherit; font-size: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

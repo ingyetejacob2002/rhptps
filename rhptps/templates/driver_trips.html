@@ -1,0 +1,12 @@
+{% extends "dash_layout.html" %}
+{% block title %}Trip history — RHPTPS{% endblock %}
+{% block page_title %}Trip history{% endblock %}
+{% block page_subtitle %}All of your trips and their payment status{% endblock %}
+{% block content %}
+<div class="section-card">
+  <div id="driver-trips-list"><div class="skeleton" style="height:160px;margin:24px"></div></div>
+</div>
+{% endblock %}
+{% block page_script %}
+<script>document.addEventListener("DOMContentLoaded", initDriverTripsPage);</script>
+{% endblock %}

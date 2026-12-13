@@ -1,0 +1,39 @@
+{% extends "dash_layout.html" %}
+{% block title %}Book a ride — RHPTPS{% endblock %}
+{% block page_title %}Book a ride{% endblock %}
+{% block page_subtitle %}Pick a driver, compute the fare, capture payment{% endblock %}
+{% block content %}
+<div class="two-col">
+  <div class="card">
+    <form id="ride-form" class="stack">
+      <div class="field">
+        <label>Driver</label>
+        <select id="driver-select" required>
+          <option value="" disabled selected>Loading drivers…</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Distance (km)</label><input type="number" step="0.1" id="distance" value="7.4" required></div>
+        <div class="field"><label>Duration (minutes)</label><input type="number" id="duration" value="18" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Pickup</label><input id="pickup" value="Wurukum"></div>
+        <div class="field"><label>Dropoff</label><input id="dropoff" value="North Bank"></div>
+      </div>
+      <div class="field">
+        <label>Payment method</label>
+        <select id="method">
+          <option value="card">Card</option>
+          <option value="transfer">Bank transfer</option>
+          <option value="wallet">Mobile wallet</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="ride-submit" disabled>Complete trip</button>
+    </form>
+  </div>
+  <div id="fare-result"></div>
+</div>
+{% endblock %}
+{% block page_script %}
+<script>document.addEventListener("DOMContentLoaded", initRidePage);</script>
+{% endblock %}

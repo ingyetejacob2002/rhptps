@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="auth-shell">
+  <div class="auth-hero">
+    <div class="auth-hero__brand"><span class="auth-hero__mark">R</span> RHPTPS</div>
+    <div>
+      <div class="auth-hero__headline">{% block hero_headline %}Ride-hailing payments, done right{% endblock %}</div>
+      <p class="auth-hero__sub">{% block hero_sub %}A JWT-secured, fraud-aware payment backbone for ride-hailing — built for riders, drivers and platform admins.{% endblock %}</p>
+      <div class="auth-hero__stats">
+        <div class="auth-hero__stat"><b>3</b><span>Roles secured</span></div>
+        <div class="auth-hero__stat"><b>11</b><span>API endpoints</span></div>
+        <div class="auth-hero__stat"><b>20</b><span>Automated tests</span></div>
+      </div>
+    </div>
+    <div></div>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-panel__inner">
+      <div class="brand-mobile"><span class="auth-panel__mark">R</span> RHPTPS</div>
+      {% block auth_content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

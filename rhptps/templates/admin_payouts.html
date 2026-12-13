@@ -1,0 +1,12 @@
+{% extends "dash_layout.html" %}
+{% block title %}Payouts — RHPTPS{% endblock %}
+{% block page_title %}Driver payouts{% endblock %}
+{% block page_subtitle %}Pending and settled amounts per driver{% endblock %}
+{% block content %}
+<div class="section-card">
+  <div id="payouts-list"><div class="skeleton" style="height:160px;margin:24px"></div></div>
+</div>
+{% endblock %}
+{% block page_script %}
+<script>document.addEventListener("DOMContentLoaded", initAdminPayoutsPage);</script>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "auth_layout.html" %}
+{% block title %}Register — RHPTPS{% endblock %}
+{% block hero_headline %}Join RHPTPS{% endblock %}
+{% block extra_head %}
+<script>
+  (function () {
+    var token = localStorage.getItem("rhptps_token");
+    var role = localStorage.getItem("rhptps_role");
+    var home = { rider: "/ride", driver: "/driver", admin: "/admin" }[role];
+    if (token && home) location.replace(home);
+  })();
+</script>
+{% endblock %}
+{% block auth_content %}
+<h1 class="auth-title">Create an account</h1>
+<p class="auth-subtitle">Register as a rider or a driver — admin accounts are provisioned separately.</p>
+
+<div id="register-error" class="banner banner-error" style="display:none; margin-bottom:24px"></div>
+
+<form id="register-form" class="stack">
+  <div class="field">
+    <label>I am a</label>
+    <select name="role" id="register-role">
+      <option value="rider">Rider</option>
+      <option value="driver">Driver</option>
+    </select>
+  </div>
+  <div class="field"><label>Full name</label><input name="full_name" id="register-name" required></div>
+  <div class="field"><label>Email</label><input type="email" name="email" id="register-email" required></div>
+  <div class="field"><label>Phone number</label><input name="phone_number" id="register-phone" placeholder="0801xxxxxxx" required></div>
+  <div class="field">
+    <label>Password</label>
+    <input type="password" name="password" id="register-password" minlength="8" required>
+    <div class="field-hint">At least 8 characters</div>
+  </div>
+  <button type="submit" class="btn btn-amber btn-block" id="register-submit">Create account</button>
+</form>
+
+<p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+{% endblock %}
+{% block page_script %}
+<script>document.addEventListener("DOMContentLoaded", initRegisterPage);</script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "dash_layout.html" %}
+{% block title %}Admin overview — RHPTPS{% endblock %}
+{% block page_title %}Overview{% endblock %}
+{% block page_subtitle %}Platform-wide transaction volume and risk{% endblock %}
+{% block content %}
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-card__icon tint-rose">{{ icon_svg('shield') }}</div>
+    <div><div class="stat-card__value num" id="stat-alerts">—</div><div class="stat-card__label">Open fraud alerts</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card__icon tint-accent">{{ icon_svg('list') }}</div>
+    <div><div class="stat-card__value num" id="stat-txns">—</div><div class="stat-card__label">Recent transactions</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card__icon tint-amber">{{ icon_svg('wallet') }}</div>
+    <div><div class="stat-card__value num" id="stat-failed">—</div><div class="stat-card__label">Failed rate</div></div>
+  </div>
+</div>
+
+<div class="section-card">
+  <div class="section-card__head"><div><h3>Transaction status</h3><p>Recent captures, by outcome</p></div></div>
+  <div style="padding: 0 24px 24px">
+    <div class="chart-wrap"><canvas id="txn-chart"></canvas></div>
+  </div>
+</div>
+
+<div class="two-col">
+  <a href="/admin/fraud-alerts" class="card cluster" style="text-decoration:none">
+    <div class="stat-card__icon tint-rose">{{ icon_svg('shield') }}</div>
+    <div><div style="font-weight:600">Review fraud alerts</div><div class="text-sm text-slate">Clear or confirm open cases</div></div>
+  </a>
+  <a href="/admin/payouts" class="card cluster" style="text-decoration:none">
+    <div class="stat-card__icon tint-accent">{{ icon_svg('wallet') }}</div>
+    <div><div style="font-weight:600">Driver payouts</div><div class="text-sm text-slate">Pending vs settled amounts</div></div>
+  </a>
+</div>
+{% endblock %}
+{% block page_script %}
+<script>document.addEventListener("DOMContentLoaded", initAdminOverviewPage);</script>
+{% endblock %}

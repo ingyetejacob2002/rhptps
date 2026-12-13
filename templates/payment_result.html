@@ -1,0 +1,10 @@
+{% extends "dash_layout.html" %}
+{% block title %}Payment result — RHPTPS{% endblock %}
+{% block page_title %}Payment result{% endblock %}
+{% block page_subtitle %}Confirmed directly with the payment gateway — not just what the browser reported{% endblock %}
+{% block content %}
+<div id="payment-result-body"><div class="skeleton" style="height:220px"></div></div>
+{% endblock %}
+{% block page_script %}
+<script>document.addEventListener("DOMContentLoaded", initPaymentResultPage);</script>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "dash_layout.html" %}
+{% block title %}Receipts — RHPTPS{% endblock %}
+{% block page_title %}Receipts{% endblock %}
+{% block page_subtitle %}Look up any of your captured payments{% endblock %}
+{% block content %}
+<form id="receipt-form" class="card cluster" style="margin-bottom:24px">
+  <div class="field" style="flex:1;margin:0">
+    <label>Transaction ID</label>
+    <input id="receipt-txn-id" placeholder="paste a transaction ID">
+  </div>
+  <button type="submit" class="btn btn-primary" id="receipt-lookup-btn" style="margin-top:22px">Look up</button>
+</form>
+<div id="receipt-result"></div>
+{% endblock %}
+{% block page_script %}
+<script>document.addEventListener("DOMContentLoaded", initReceiptsPage);</script>
+{% endblock %}

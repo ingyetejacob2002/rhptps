@@ -1,0 +1,12 @@
+{% extends "dash_layout.html" %}
+{% block title %}Fraud alerts — RHPTPS{% endblock %}
+{% block page_title %}Fraud alerts{% endblock %}
+{% block page_subtitle %}Open cases flagged by the risk-scoring rules{% endblock %}
+{% block content %}
+<div class="section-card">
+  <div id="fraud-alerts-list"><div class="skeleton" style="height:160px;margin:24px"></div></div>
+</div>
+{% endblock %}
+{% block page_script %}
+<script>document.addEventListener("DOMContentLoaded", initAdminFraudPage);</script>
+{% endblock %}

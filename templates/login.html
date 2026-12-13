@@ -1,0 +1,36 @@
+{% extends "auth_layout.html" %}
+{% block title %}Log in — RHPTPS{% endblock %}
+{% block hero_headline %}Welcome back{% endblock %}
+{% block extra_head %}
+<script>
+  // Already-authenticated visitors shouldn't see the login form again —
+  // bounce them straight to their role's home page.
+  (function () {
+    var token = localStorage.getItem("rhptps_token");
+    var role = localStorage.getItem("rhptps_role");
+    var home = { rider: "/ride", driver: "/driver", admin: "/admin" }[role];
+    if (token && home) location.replace(home);
+  })();
+</script>
+{% endblock %}
+{% block auth_content %}
+<h1 class="auth-title">Log in</h1>
+<p class="auth-subtitle">Sign in to request a ride, review a receipt, or manage the platform.</p>
+
+<div id="registered-banner" class="banner banner-success" style="display:none; margin-bottom:24px">
+  Account created — log in below to continue.
+</div>
+<div id="login-error" class="banner banner-error" style="display:none; margin-bottom:24px"></div>
+
+<form id="login-form" class="stack">
+  <div class="field"><label>Email</label><input type="email" name="email" id="login-email" required></div>
+  <div class="field"><label>Password</label><input type="password" name="password" id="login-password" required></div>
+  <button type="submit" class="btn btn-primary btn-block" id="login-submit">Log in</button>
+</form>
+
+<p class="auth-switch">Don't have an account? <a href="/register">Register</a></p>
+<p class="auth-switch text-sm">Need help? <a href="/support">Contact support</a></p>
+{% endblock %}
+{% block page_script %}
+<script>document.addEventListener("DOMContentLoaded", initLoginPage);</script>
+{% endblock %}

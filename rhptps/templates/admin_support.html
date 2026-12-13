@@ -1,0 +1,12 @@
+{% extends "dash_layout.html" %}
+{% block title %}Support tickets — RHPTPS{% endblock %}
+{% block page_title %}Support tickets{% endblock %}
+{% block page_subtitle %}Requests submitted from the public support page{% endblock %}
+{% block content %}
+<div class="section-card">
+  <div id="support-tickets-list"><div class="skeleton" style="height:160px;margin:24px"></div></div>
+</div>
+{% endblock %}
+{% block page_script %}
+<script>document.addEventListener("DOMContentLoaded", initAdminSupportPage);</script>
+{% endblock %}

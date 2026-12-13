@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block bodyclass %}role-{{ role }}{% endblock %}
+{% block extra_head %}
+<meta name="required-role" content="{{ role }}">
+<script>
+  // Runs before the body paints: bounce anyone whose stored role doesn't
+  // match this page's role straight to /login, so a rider can't sit on
+  // an admin page even for a frame.
+  (function () {
+    var required = document.querySelector('meta[name="required-role"]').content;
+    var token = localStorage.getItem("rhptps_token");
+    var role = localStorage.getItem("rhptps_role");
+    if (!token || role !== required) location.replace("/login");
+  })();
+</script>
+{% endblock %}
+{% block body %}
+<div class="dash-shell">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <a href="{{ nav[0].href if nav else '/' }}" class="sidebar__brand">
+      <span class="sidebar__mark">R</span> RHPTPS
+    </a>
+    <button class="sidebar__close" id="sidebar-close" aria-label="Close menu">{{ icon_svg('close') }}</button>
+    <div class="sidebar__section-label">{{ role }} menu</div>
+    <nav class="sidebar__nav">
+      {% for item in nav %}
+      <a href="{{ item.href }}" class="sidebar__link {{ 'active' if item.key == active else '' }}">
+        {{ icon_svg(item.icon) }}
+        <span>{{ item.label }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar__foot">
+      <div class="sidebar__user">
+        <div class="sidebar__avatar" id="user-avatar">?</div>
+        <div>
+          <div class="sidebar__user-name" id="user-name">—</div>
+          <div class="sidebar__user-role">{{ role }}</div>
+        </div>
+      </div>
+      <a href="#" class="sidebar__logout" id="logout-link">{{ icon_svg('logout') }} Log out</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="cluster">
+        <button class="topbar__menu-btn" id="sidebar-open" aria-label="Open menu">{{ icon_svg('menu') }}</button>
+        <div>
+          <div class="topbar__title">{% block page_title %}{% endblock %}</div>
+          <div class="topbar__crumb">{% block page_subtitle %}{% endblock %}</div>
+        </div>
+      </div>
+    </header>
+    <div class="content">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

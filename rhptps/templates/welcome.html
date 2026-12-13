@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}RHPTPS — Ride-hailing payments, done right{% endblock %}
+{% block extra_head %}
+
+<script>
+  // Already-authenticated visitors land on their dashboard instead of
+  // the marketing page.
+  (function () {
+    var token = localStorage.getItem("rhptps_token");
+    var role = localStorage.getItem("rhptps_role");
+    var home = { rider: "/ride", driver: "/driver", admin: "/admin" }[role];
+    if (token && home) location.replace(home);
+  })();
+</script>
+
+{% endblock %}
+{% block body %}
+
+<nav class="welcome-nav">
+  <a href="/" class="brand"><span class="brand__mark">R</span> RHPTPS</a>
+  <div class="welcome-nav__actions">
+    <a href="/support" class="btn btn-ghost">Support</a>
+    <a href="/login" class="btn btn-ghost">Log in</a>
+    <a href="/register" class="btn btn-primary">Sign up</a>
+  </div>
+</nav>
+
+<div class="welcome-wrap">
+  <div class="hero-card">
+
+```
+<!-- VIDEO SECTION -->
+<div class="hero-card__media">
+  <video
+    class="hero-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+  >
+    <source
+      src="{{ url_for('static', filename='video.mp4') }}"
+      type="video/mp4"
+    >
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+<div class="hero-card__overlay"></div>
+
+<div class="hero-card__content">
+  <h1>Every ride, paid for, verified, and receipted</h1>
+  <p>A fraud-aware payment backbone for ride-hailing — idempotent captures, role-based dashboards, and instant digital receipts.</p>
+
+  <div class="pill-toggle">
+    <a href="/register?role=rider" class="is-primary" id="pill-rider">I'm a Rider</a>
+    <a href="/register?role=driver" id="pill-driver">I'm a Driver</a>
+  </div>
+
+  <div class="hero-card__cta">
+    <a href="/register" class="btn btn-amber">Get started</a>
+    <a href="/login" class="btn btn-ghost-light">I already have an account</a>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="welcome-stats">
+    <div><b>3</b><span>Roles secured</span></div>
+    <div><b>11</b><span>API endpoints</span></div>
+    <div><b>20+</b><span>Automated tests</span></div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-card__icon" style="background:var(--indigo-100);color:var(--indigo-600)">{{ icon_svg('shield') }}</div>
+      <h3>Fraud-aware by design</h3>
+      <p>Every capture is screened against velocity and geolocation-mismatch rules before it settles.</p>
+    </div>
+
+```
+<div class="feature-card">
+  <div class="feature-card__icon" style="background:var(--teal-100);color:var(--teal-600)">{{ icon_svg('receipt') }}</div>
+  <h3>Instant digital receipts</h3>
+  <p>Every successful payment generates a receipt riders can look up and print anytime.</p>
+</div>
+
+<div class="feature-card">
+  <div class="feature-card__icon" style="background:var(--violet-100);color:var(--violet-600)">{{ icon_svg('grid') }}</div>
+  <h3>A dashboard for every role</h3>
+  <p>Riders, drivers and admins each get a purpose-built view — nothing borrowed, nothing generic.</p>
+</div>
+```
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "dash_layout.html" %}
+{% block title %}Transactions — RHPTPS{% endblock %}
+{% block page_title %}Transactions{% endblock %}
+{% block page_subtitle %}Every capture attempt across the platform{% endblock %}
+{% block content %}
+<div class="section-card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Transaction</th><th>Type</th><th>Amount</th><th>Method</th><th>Gateway</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody id="admin-txns-tbody">
+        <tr><td colspan="7"><div class="skeleton" style="height:120px;margin:12px"></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block page_script %}
+<script>document.addEventListener("DOMContentLoaded", initAdminTransactionsPage);</script>
+{% endblock %}
